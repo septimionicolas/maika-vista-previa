@@ -5,25 +5,20 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Maika · Regalos y Detalles</title>
   <meta name="description" content="Maika, regalería en Santa Fe 392, Tucumán. Catálogo de regalos armados con caja, cinta y dedicatoria. Pedidos por WhatsApp.">
+  <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#F6D5DC">
   <meta property="og:title" content="Maika · Regalos y Detalles">
   <meta property="og:description" content="Recorré la regalería, elegí y armá tu regalo.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://maika.200-141-31-52.sslip.io/og.jpg">
-  <meta property="og:url" content="https://maika.200-141-31-52.sslip.io/">
+  <meta property="og:image" content="https://septimionicolas.github.io/maika-vista-previa/og.jpg">
+  <meta property="og:url" content="https://septimionicolas.github.io/maika-vista-previa/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Crect width='60' height='60' rx='14' fill='%23ECC3CC'/%3E%3Cg fill='%23fff'%3E%3Cellipse cx='30' cy='28' rx='5' ry='17'/%3E%3Cellipse cx='30' cy='28' rx='5' ry='16' transform='rotate(-30 30 48)'/%3E%3Cellipse cx='30' cy='28' rx='5' ry='16' transform='rotate(30 30 48)'/%3E%3C/g%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap">
-  <script type="module" crossorigin src="./assets/index-B3ciKZGm.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-B0rhpyKc.css">
-  <meta name="robots" content="noindex, nofollow">
+  <script type="module" crossorigin src="./assets/index-CKCVIJ_U.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CJ97FdlA.css">
 </head>
 <body data-view="inicio">
-  <div id="loader" class="loader" aria-hidden="true">
-    <div class="ld-stage"><i class="ld-floor"></i><span class="ld-sparks"><i></i><i></i><i></i><i></i><i></i><i></i></span><b class="ld-logo">MAIKA</b></div>
-    <span class="ld-pct" id="loaderPct">0 %</span>
-  </div>
-
   <header class="bar">
     <a class="brand" href="#inicio" aria-label="Maika, ir al inicio"><b>MAIKA</b><span>REGALOS Y DETALLES</span></a>
     <nav id="nav" class="nav" aria-label="Secciones del sitio">
@@ -52,6 +47,7 @@
           <h1>El regalo justo, ya envuelto.</h1>
           <p class="bajada">Elegís, lo armamos en su caja con cinta y dedicatoria, y lo pedís por WhatsApp.</p>
           <a class="btn" href="#catalogo">Elegir un regalo</a>
+          <a class="local-link" href="#el-local" data-tour>o entrá al local ✦</a>
           <ul class="dato" id="stats" aria-label="Maika en números"></ul>
         </div>
       </section>
@@ -70,6 +66,12 @@
         <p class="eyebrow sube">Catálogo</p>
         <h2 id="hRubros" class="sube">Elegí por rubro</h2>
         <div class="rubros" id="rubros"></div>
+      </section>
+
+      <section id="el-local" class="entrance" data-tour aria-labelledby="entranceTitle">
+        <div id="windowFrame" class="window-frame"></div>
+        <div class="entrance-caption"><div><p class="eyebrow">Santa Fe 392 · Tucumán</p><h2 id="entranceTitle">Conocé el local</h2></div>
+          <a class="btn" href="#recorrido">Abrir la puerta <span aria-hidden="true">↗</span></a></div>
       </section>
 
       <section class="block" aria-labelledby="hPara">
@@ -101,16 +103,12 @@
         <p class="fine centro sube">La web no cobra: el precio final y el pago se cierran con Maika por WhatsApp o en el local.</p>
       </section>
 
-      <section class="block" id="el-local" aria-labelledby="hLocal">
+      <section class="block" id="contacto" aria-labelledby="hLocal">
         <p class="eyebrow sube">El local</p>
         <h2 id="hLocal" class="sube">Maika · Regalos y Detalles</h2>
         <div class="duo">
           <div class="panel sube"><dl class="facts" id="facts"></dl><div class="cta" id="contact"></div></div>
-          <div class="panel portal sube d1" data-tour>
-            <h3>Conocé el local</h3>
-            <p>Un paseo en 3D por los rubros, como si estuvieras en Santa Fe 392.</p>
-            <a class="btn linea" href="#recorrido">Recorrer el local</a>
-          </div>
+
         </div>
       </section>
 
@@ -122,7 +120,7 @@
       </footer>
     </div>
 
-    <section id="catalog" class="catalog" hidden aria-label="Catálogo">
+    <section id="catalog" tabindex="-1" class="catalog" hidden aria-label="Catálogo">
       <div id="finder" class="finder"></div>
       <div id="catalogBody"></div>
     </section>
@@ -130,6 +128,9 @@
     <div id="tourView" hidden>
       <canvas id="scene" aria-label="Recorrido 3D del local de Maika" tabindex="0"></canvas>
       <p id="status" class="status" role="status">Abriendo el local…</p>
+      <p id="tourHint" class="tour-hint" hidden>Arrastrá para mirar alrededor · Tocá una pieza para acercarte</p>
+      <button id="guide" class="guide" type="button"></button>
+      <div id="focusCard" class="fcard" role="group" hidden></div>
       <nav class="tour" id="tour" aria-label="Secciones del local">
         <button id="prev" class="round" type="button" aria-label="Sección anterior">←</button>
         <div id="stops" class="stops"></div>
@@ -144,11 +145,9 @@
   <p id="count" class="solo-lector" role="status"></p>
 
   <div id="intro" class="intro" hidden>
-    <div class="drape left"></div><div class="drape right"></div><div class="valance"></div>
+    <div id="portalFrame" class="portal-frame"></div>
     <div class="intro-body">
-      <b>MAIKA</b>
-      <span>REGALOS Y DETALLES · SANTA FE 392</span>
-      <button id="enter" class="btn" type="button" disabled>Abriendo el local…</button>
+      <span id="openingStatus" role="status">Abriendo el local…</span>
       <button id="skip" class="link" type="button">Mejor ver el catálogo</button>
     </div>
   </div>
