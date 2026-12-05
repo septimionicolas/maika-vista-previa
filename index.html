@@ -2,7 +2,6 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="robots" content="noindex,nofollow">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Maika · Regalos y Detalles</title>
   <meta name="description" content="Maika, regalería en Santa Fe 392, Tucumán. Catálogo de regalos armados con caja, cinta y dedicatoria. Pedidos por WhatsApp.">
@@ -10,12 +9,14 @@
   <meta property="og:title" content="Maika · Regalos y Detalles">
   <meta property="og:description" content="Recorré la regalería, elegí y armá tu regalo.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="./og.jpg">
+  <meta property="og:image" content="https://maika.200-141-31-52.sslip.io/og.jpg">
+  <meta property="og:url" content="https://maika.200-141-31-52.sslip.io/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Crect width='60' height='60' rx='14' fill='%23ECC3CC'/%3E%3Cg fill='%23fff'%3E%3Cellipse cx='30' cy='28' rx='5' ry='17'/%3E%3Cellipse cx='30' cy='28' rx='5' ry='16' transform='rotate(-30 30 48)'/%3E%3Cellipse cx='30' cy='28' rx='5' ry='16' transform='rotate(30 30 48)'/%3E%3C/g%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap">
-  <script type="module" crossorigin src="./assets/index-C7Jj5RgR.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-cRNs7YDq.css">
+  <script type="module" crossorigin src="./assets/index-B3ciKZGm.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B0rhpyKc.css">
+  <meta name="robots" content="noindex, nofollow">
 </head>
 <body data-view="inicio">
   <div id="loader" class="loader" aria-hidden="true">
@@ -75,15 +76,17 @@
         <p class="eyebrow sube">¿Para quién es?</p>
         <h2 id="hPara" class="sube">Empezá por la persona</h2>
         <div class="chips centro sube" id="paraHome"></div>
+        <p class="eyebrow sube ocasion-titulo">¿O por la ocasión?</p>
+        <div class="chips centro sube" id="ocasionHome"></div>
       </section>
 
       <section class="block" aria-labelledby="hRegalo">
         <p class="eyebrow sube">Tu regalo</p>
         <h2 id="hRegalo" class="sube">Armalo en tres pasos</h2>
         <ol class="steps">
-          <li class="sube" style="--i:0"><b>Elegí</b><span>Sumá productos desde el catálogo.</span></li>
-          <li class="sube" style="--i:1"><b>Envolvé</b><span>Caja, cinta, dedicatoria y para cuándo lo necesitás. La caja se abre en pantalla.</span></li>
-          <li class="sube" style="--i:2"><b>Enviá</b><span>El pedido sale armado por WhatsApp. Maika te confirma stock, precio y entrega.</span></li>
+          <li class="sube"><b>Elegí</b><span>Sumá productos desde el catálogo.</span></li>
+          <li class="sube d1"><b>Envolvé</b><span>Caja, cinta, dedicatoria y para cuándo lo necesitás. La caja se abre en pantalla.</span></li>
+          <li class="sube d2"><b>Enviá</b><span>El pedido sale armado por WhatsApp. Maika te confirma stock, precio y entrega.</span></li>
         </ol>
         <button class="btn sube" type="button" id="openGift">Armar mi regalo</button>
       </section>
@@ -93,7 +96,7 @@
         <h2 id="hComprar" class="sube">Pagás como en el local</h2>
         <div class="duo">
           <div class="panel sube"><h3>Medios de pago</h3><ul class="lista" id="pagos"></ul><p class="fine" id="pagosNota"></p></div>
-          <div class="panel sube" style="--i:1"><h3>Entrega</h3><ul class="lista" id="entrega"></ul><p class="fine" id="entregaNota"></p></div>
+          <div class="panel sube d1"><h3>Entrega</h3><ul class="lista" id="entrega"></ul><p class="fine" id="entregaNota"></p></div>
         </div>
         <p class="fine centro sube">La web no cobra: el precio final y el pago se cierran con Maika por WhatsApp o en el local.</p>
       </section>
@@ -103,7 +106,7 @@
         <h2 id="hLocal" class="sube">Maika · Regalos y Detalles</h2>
         <div class="duo">
           <div class="panel sube"><dl class="facts" id="facts"></dl><div class="cta" id="contact"></div></div>
-          <div class="panel portal sube" style="--i:1" data-tour>
+          <div class="panel portal sube d1" data-tour>
             <h3>Conocé el local</h3>
             <p>Un paseo en 3D por los rubros, como si estuvieras en Santa Fe 392.</p>
             <a class="btn linea" href="#recorrido">Recorrer el local</a>
@@ -136,8 +139,9 @@
   </main>
 
   <div id="veil" class="veil" hidden></div>
-  <section id="giftPanel" class="gpanel" hidden aria-label="Tu regalo"></section>
-  <div id="sheetWrap" class="ficha-velo" hidden><aside id="sheet" class="sheet" aria-live="polite"></aside></div>
+  <section id="giftPanel" class="gpanel" hidden role="dialog" aria-modal="true" aria-label="Tu regalo"></section>
+  <div id="sheetWrap" class="ficha-velo" hidden><div id="sheet" class="sheet" role="dialog" aria-modal="true"></div></div>
+  <p id="count" class="solo-lector" role="status"></p>
 
   <div id="intro" class="intro" hidden>
     <div class="drape left"></div><div class="drape right"></div><div class="valance"></div>
